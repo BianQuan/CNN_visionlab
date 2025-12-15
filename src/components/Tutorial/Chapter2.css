@@ -1,0 +1,224 @@
+.chapter2 {
+    padding: var(--space-xl) 0;
+}
+
+.filter-selection {
+    margin-bottom: var(--space-xl);
+    text-align: center;
+}
+
+.filter-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.filter-btn {
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-align: left;
+}
+
+.filter-btn:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    border-color: var(--color-primary);
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.filter-name {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+    color: var(--color-text-primary);
+}
+
+.filter-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+}
+
+.convolution-demo {
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border-radius: var(--radius-lg);
+}
+
+.demo-controls {
+    text-align: center;
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.convolution-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-xl);
+    margin-top: var(--space-xl);
+}
+
+.conv-section {
+    text-align: center;
+}
+
+.conv-section h3 {
+    margin-bottom: var(--space-md);
+    font-size: var(--font-size-lg);
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    background: var(--color-bg-primary);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    position: relative;
+    margin: 0 auto;
+    max-width: 300px;
+}
+
+.grid-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all var(--transition-base);
+}
+
+.grid-cell.highlighted {
+    box-shadow: 0 0 0 2px var(--color-primary);
+    transform: scale(1.05);
+}
+
+.filter-overlay {
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    height: 100%;
+}
+
+.filter-cell {
+    background: rgba(102, 126, 234, 0.8);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 600;
+    border-radius: 2px;
+}
+
+.calculation-section {
+    background: var(--color-bg-secondary);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+}
+
+.calculation-display {
+    text-align: left;
+}
+
+.calc-formula {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    font-family: monospace;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-md);
+}
+
+.calc-step {
+    padding: var(--space-xs);
+    background: var(--color-surface);
+    border-radius: 4px;
+}
+
+.calc-result {
+    padding: var(--space-md);
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-size: var(--font-size-lg);
+}
+
+.output-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--color-bg-primary);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    margin: 0 auto;
+    max-width: 200px;
+}
+
+.output-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: var(--font-size-lg);
+    transition: all var(--transition-base);
+}
+
+.output-cell.active {
+    color: white;
+}
+
+.convolution-explanation {
+    margin-top: var(--space-xl);
+    padding: var(--space-lg);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+}
+
+.convolution-explanation h4 {
+    margin-bottom: var(--space-md);
+    color: var(--color-primary);
+}
+
+.convolution-explanation ol {
+    text-align: left;
+    max-width: 600px;
+    margin: 0 auto;
+    padding-left: var(--space-xl);
+}
+
+.convolution-explanation li {
+    padding: var(--space-xs) 0;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .convolution-container {
+        grid-template-columns: 1fr;
+    }
+}

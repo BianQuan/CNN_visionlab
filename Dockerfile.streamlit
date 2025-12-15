@@ -1,0 +1,26 @@
+FROM python:3.10-slim
+
+# 安装项目依赖
+COPY requirements.txt .
+# 使用清华源加速下载，同时保留官方 PyTorch 源作为补充
+RUN pip install --no-cache-dir \
+    -i https://pypi.tuna.tsinghua.edu.cn/simple \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    -r requirements.txt
+
+WORKDIR /app
+COPY . .
+
+# 创建数据目录
+RUN mkdir -p /app/data
+
+EXPOSE 8501
+
+# 健康检查
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+    CMD curl -f http://localhost:8501/_stcore/health || exit 1
+
+# 安装 curl 用于健康检查
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
+CMD ["streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]

@@ -1,0 +1,108 @@
+.pipeline-navigator {
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    border-radius: var(--radius-lg);
+}
+
+.pipeline-navigator h3 {
+    margin-bottom: var(--space-md);
+    text-align: center;
+}
+
+.steps-container {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    overflow-x: auto;
+    padding: var(--space-md) 0;
+}
+
+.step-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.step-card {
+    min-width: 120px;
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+}
+
+.step-card:hover {
+    background: var(--color-surface-hover);
+    transform: translateY(-2px);
+}
+
+.step-card.active {
+    border-color: var(--color-primary);
+    background: rgba(102, 126, 234, 0.1);
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.step-card.completed {
+    border-color: #22c55e;
+}
+
+.step-icon {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: var(--space-xs);
+}
+
+.step-info {
+    text-align: center;
+}
+
+.step-name-zh {
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    margin-bottom: 2px;
+}
+
+.step-name-en {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+}
+
+.check-mark {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    background: #22c55e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.step-arrow {
+    color: var(--color-text-tertiary);
+    font-size: var(--font-size-lg);
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .steps-container {
+        justify-content: flex-start;
+    }
+
+    .step-card {
+        min-width: 100px;
+        padding: var(--space-sm);
+    }
+
+    .step-icon {
+        font-size: 1.5rem;
+    }
+}
